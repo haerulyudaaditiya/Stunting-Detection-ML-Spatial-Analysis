@@ -6,6 +6,10 @@
 [![React + Vite](https://img.shields.io/badge/Dashboard-React%20%2B%20Vite%20%2B%20TS-0F766E)](web/package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+![Interactive dashboard overview](docs/screenshot-overview.png)
+
+**[Try the live dashboard](https://haerulyudaaditiya.github.io/Stunting-Detection-ML-Spatial-Analysis/)** - explore provincial clustering, classification, and HAZ/WAZ regression in your browser, no install needed.
+
 Research code, verified model artifacts, and an interactive browser-based research instrument for our **ICDEES 2026 Best Paper Award** study (*Interpretable Machine Learning for Child Stunting Assessment*, 2026 International Conference on Data Engineering and Enterprise System, IEEE). The study integrates three independent analytical tasks: provincial nutritional clustering across 34 Indonesian provinces, four-class anthropometric classification, and continuous HAZ/WAZ Z-score estimation with SHAP interpretability.
 
 > **Paper Reproducibility (`v1.0-icdees2026`)**: The exact repository snapshot cited in the ICDEES 2026 manuscript is preserved at Git tag `v1.0-icdees2026` (`git checkout v1.0-icdees2026`). Subsequent commits modernize the interactive dashboard in `web/` while keeping all six research notebooks, `dataset/`, `results/`, and verification scripts intact.
@@ -24,6 +28,15 @@ Research code, verified model artifacts, and an interactive browser-based resear
 - **Frozen Random Forest External Validation**: Jeneponto 2024 external evaluation was performed exclusively on the frozen Random Forest models (`results/regression_corrected/model_freeze_manifest.json`); other selectable models in the dashboard report synthetic five-fold CV metrics only.
 - **Clinical Non-Diagnosis**: HAZ/WAZ regression approximates WHO reference calculations from anthropometric inputs and does not establish a clinical diagnosis or predict future growth. Classification probabilities are uncalibrated model outputs.
 - **Exploratory Regional Groups**: Provincial clustering summarizes unweighted available-case district indicators across 34 historical provinces. The modern dashboard (`web/`) renders all **34 of 34** provinces locally using simplified GeoJSON (`web/public/indonesia-34.json`, zero external map tiles); the legacy `docs/` bundle covers 31 of 34 provinces.
+
+
+## Dashboard Preview
+
+![Regional clustering map of 34 Indonesian provinces](docs/screenshot-regional-map.png)
+
+![Live anthropometric classification with child inputs and prediction output](docs/screenshot-classification.png)
+
+![HAZ and WAZ estimation with WHO reference rulers](docs/screenshot-haz-waz.png)
 
 ---
 
