@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import * as Tooltip from '@radix-ui/react-tooltip';
 import { MotionConfig, motion } from 'motion/react';
 import { Toaster, toast } from 'sonner';
-import { CommandPalette } from './components/CommandPalette';
 import { EvidenceDrawer, type EvidenceTab } from './components/EvidenceDrawer';
 import { AppShell } from './components/layout/AppShell';
 import { ClassificationView } from './features/classification/ClassificationView';
@@ -55,7 +54,6 @@ function DashboardApp() {
   const [manifest, setManifest] = useState<RevisionManifest | null>(null);
   const [evidenceOpen, setEvidenceOpen] = useState(false);
   const [evidenceTab, setEvidenceTab] = useState<EvidenceTab>('paper');
-  const [cmdkOpen, setCmdkOpen] = useState(false);
   const [measurements, setMeasurements] = useState<ChildMeasurements>(DEFAULT_MEASUREMENTS);
   const [selectedProvince, setSelectedProvince] = useState<string>('Aceh');
   const [classModel, setClassModel] = useState<ClassificationCode>('rf');
@@ -75,17 +73,6 @@ function DashboardApp() {
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCmdkOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const handleNavigate = (section: SectionId) => {
@@ -120,7 +107,6 @@ function DashboardApp() {
           activeSection={activeSection}
           onNavigate={handleNavigate}
           onOpenEvidence={() => openEvidence('paper')}
-          onOpenCommand={() => setCmdkOpen(true)}
         >
           <motion.div
             key={activeSection}
@@ -170,32 +156,6 @@ function DashboardApp() {
             onTabChange={setEvidenceTab}
             onClose={() => setEvidenceOpen(false)}
             manifest={manifest}
-          />
-
-          <CommandPalette
-            open={cmdkOpen}
-            onClose={() => setCmdkOpen(false)}
-            onNavigate={handleNavigate}
-            onJumpProvince={(prov) => {
-              setSelectedProvince(prov);
-              handleNavigate('clustering');
-            }}
-            onSelectClassModel={(code) => {
-              setClassModel(code);
-              handleNavigate('classification');
-            }}
-            onSelectRegModel={(code) => {
-              setRegModel(code);
-              handleNavigate('regression');
-            }}
-            onApplyPreset={(vals, label) => {
-              setMeasurements(vals);
-              if (activeSection !== 'classification' && activeSection !== 'regression') {
-                handleNavigate('classification');
-              }
-              toast.success(`${t.toastPresetApplied}: ${label}`);
-            }}
-            onOpenEvidence={(tab) => openEvidence(tab)}
           />
         </AppShell>
 

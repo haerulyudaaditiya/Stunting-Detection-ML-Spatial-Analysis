@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ExternalLink, FileText, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { ExternalLink, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { GITHUB_REPO_URL, useI18n } from '../../lib/i18n';
 import { SPRING_PILL, TWEEN_FAST } from '../../lib/motion';
@@ -10,7 +10,6 @@ interface AppShellProps {
   activeSection: SectionId;
   onNavigate: (section: SectionId) => void;
   onOpenEvidence: () => void;
-  onOpenCommand: () => void;
   children: ReactNode;
 }
 
@@ -18,10 +17,9 @@ export function AppShell({
   activeSection,
   onNavigate,
   onOpenEvidence,
-  onOpenCommand,
   children,
 }: AppShellProps) {
-  const { lang, setLang, t } = useI18n();
+  const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -139,21 +137,8 @@ export function AppShell({
             })}
           </nav>
 
-          {/* Right: Command Search + Paper & Evidence + Language + Theme */}
+          {/* Right: Paper & Evidence + GitHub + Theme */}
           <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              id="btn-open-command"
-              onClick={onOpenCommand}
-              title={t.cmdPlaceholder}
-              className="hidden md:inline-flex btn-ghost min-h-[36px] px-2.5 text-xs border gap-2"
-              style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--surface)' }}
-            >
-              <Search className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="sr-only xl:not-sr-only">{t.cmdTriggerLabel}</span>
-              <kbd className="cmdk-kbd" aria-hidden="true">⌘K</kbd>
-            </button>
-
             <button
               type="button"
               id="btn-open-evidence"
@@ -163,62 +148,6 @@ export function AppShell({
             >
               <FileText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t.evidenceButton}</span>
-            </button>
-
-            <div
-              role="group"
-              aria-label={t.langLabel}
-              className="hidden sm:inline-flex p-0.5 rounded-lg border"
-              style={{ backgroundColor: 'var(--well)', borderColor: 'var(--border-hairline)' }}
-            >
-              <button
-                type="button"
-                id="btn-lang-en"
-                aria-pressed={lang === 'en'}
-                onClick={() => setLang('en')}
-                className={`relative pressable min-w-[34px] min-h-[32px] rounded-md text-[11px] font-semibold cursor-pointer transition-colors duration-150 ${
-                  lang === 'en' ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
-                }`}
-              >
-                {lang === 'en' && (
-                  <motion.span
-                    layoutId="lang-switch-pill"
-                    className="spring-pill-bg"
-                    transition={SPRING_PILL}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">EN</span>
-              </button>
-              <button
-                type="button"
-                id="btn-lang-id"
-                aria-pressed={lang === 'id'}
-                onClick={() => setLang('id')}
-                className={`relative pressable min-w-[34px] min-h-[32px] rounded-md text-[11px] font-semibold cursor-pointer transition-colors duration-150 ${
-                  lang === 'id' ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
-                }`}
-              >
-                {lang === 'id' && (
-                  <motion.span
-                    layoutId="lang-switch-pill"
-                    className="spring-pill-bg"
-                    transition={SPRING_PILL}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">ID</span>
-              </button>
-            </div>
-
-            <button
-              id="btn-lang-mobile"
-              type="button"
-              onClick={() => setLang(lang === 'en' ? 'id' : 'en')}
-              aria-label={`${t.langLabel}: ${lang.toUpperCase()}`}
-              className="sm:hidden icon-btn px-2 text-xs font-semibold"
-            >
-              {lang.toUpperCase()}
             </button>
 
             <a
@@ -340,18 +269,6 @@ export function AppShell({
         </div>
 
         <div className="p-5 border-t flex flex-col gap-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenCommand();
-            }}
-            className="btn-ghost w-full justify-center text-xs border"
-            style={{ borderColor: 'var(--border-hairline)' }}
-          >
-            <Search className="w-4 h-4" aria-hidden="true" />
-            <span>{t.cmdTriggerLabel} (⌘K)</span>
-          </button>
           <button
             type="button"
             onClick={() => {

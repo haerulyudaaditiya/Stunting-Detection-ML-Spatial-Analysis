@@ -17,7 +17,7 @@ interface OverviewViewProps {
 }
 
 export function OverviewView({ manifest, onNavigate, onOpenEvidence }: OverviewViewProps) {
-  const { lang, t } = useI18n();
+  const { t } = useI18n();
 
   const extClass = manifest?.external.primary.classification;
   const extHaz = manifest?.external.primary.HAZ;
@@ -36,20 +36,12 @@ export function OverviewView({ manifest, onNavigate, onOpenEvidence }: OverviewV
     { label: t.sensitivityLabel, pct: classSensPct, color: 'var(--status-stunted)' },
   ];
 
-  const studyLedger =
-    lang === 'id'
-      ? [
-          { value: '514', unit: 'Kab/Kota', sub: '34 provinsi historis (2018-2020)' },
-          { value: '100,000', unit: 'Data Latih', sub: 'Kohort antropometri sintetis 0-24 bln' },
-          { value: '10,426', unit: 'Eksternal', sub: 'Jeneponto 2024: 9.760 (0-23m) + 666 (24m)' },
-          { value: '17', unit: 'Model Beku', sub: 'Inferensi lokal 100% di browser' },
-        ]
-      : [
-          { value: '514', unit: 'Districts', sub: '34 historical provinces (2018-2020)' },
-          { value: '100,000', unit: 'Training', sub: 'Synthetic anthropometric cohort, 0-24 mo' },
-          { value: '10,426', unit: 'External', sub: 'Jeneponto 2024: 9,760 (0-23m) + 666 (24m)' },
-          { value: '17', unit: 'Frozen Models', sub: '100% browser-only inference' },
-        ];
+  const studyLedger = [
+    { value: '514', unit: 'Districts', sub: '34 historical provinces (2018-2020)' },
+    { value: '100,000', unit: 'Training', sub: 'Synthetic anthropometric cohort, 0-24 mo' },
+    { value: '10,426', unit: 'External', sub: 'Jeneponto 2024: 9,760 (0-23m) + 666 (24m)' },
+    { value: '17', unit: 'Frozen Models', sub: '100% browser-only inference' },
+  ];
 
   return (
     <section id="section-home" className="flex flex-col gap-9">

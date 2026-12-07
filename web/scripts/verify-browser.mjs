@@ -264,32 +264,7 @@ async function run() {
     assert.equal(await page.locator('#evidence-drawer').evaluate((el) => el.open), false);
     report.checks.push('Native <dialog> 2-tab Paper & Model Evidence Drawer opens, passes axe-core, closes on Escape');
 
-    // 5b. Command Palette (⌘K) opens, passes axe-core, searches & jumps to province, closes on Escape
-    await page.locator('#btn-open-command').click();
-    assert.equal(await page.locator('#command-palette-dialog').evaluate((el) => el.open), true);
-    await settleAnimations();
-    const cmdkAxe = await page.evaluate(async () => {
-      const r = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
-      });
-      return {
-        violations: r.violations.map((v) => ({
-          id: v.id,
-          impact: v.impact,
-          nodes: v.nodes.map((n) => ({ target: n.target, summary: n.failureSummary })),
-        })),
-      };
-    });
-    report.accessibility.push({ theme: 'light', width: 1440, section: 'command-palette', ...cmdkAxe });
-    await page.locator('#command-palette-dialog input[cmdk-input]').fill('Papua Barat');
-    await page.locator('#command-palette-dialog .cmdk-item').first().click();
-    assert.equal(await page.locator('#command-palette-dialog').evaluate((el) => el.open), false);
-    await page.waitForSelector('#section-clustering');
-    assert.equal(await page.locator('#province-selector').inputValue(), 'Papua Barat');
-    report.checks.push('Command Palette (⌘K) opens, passes axe-core, searches, and jumps to Papua Barat');
-
     // 6. Classification & Regression parity + Jeneponto RF-only attribution
-    await page.locator('#btn-lang-en').click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
 
     for (const [task, section, selectId] of [
@@ -430,13 +405,12 @@ async function run() {
       }
     }
 
-    // Check ID language toggle
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.locator('#btn-lang-id').click();
-    assert.equal(await page.locator('html').getAttribute('lang'), 'id');
-    await page.locator('#btn-lang-en').click();
+    // Check English-only lock & absence of global search / language switcher
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    report.checks.push('Bilingual EN/ID switching verified');
+    assert.equal(await page.locator('#btn-open-command').count(), 0);
+    assert.equal(await page.locator('#btn-lang-en').count(), 0);
+    assert.equal(await page.locator('#btn-lang-id').count(), 0);
+    report.checks.push('English-only UI without global search or language switcher verified');
 
     assert.equal(report.page_errors.length, 0, `Page errors: ${JSON.stringify(report.page_errors)}`);
     assert.equal(report.console_errors.length, 0, `Console errors: ${JSON.stringify(report.console_errors)}`);
