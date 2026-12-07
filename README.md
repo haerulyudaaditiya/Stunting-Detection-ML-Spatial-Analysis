@@ -2,6 +2,7 @@
 
 [![Live Dashboard](https://img.shields.io/badge/Dashboard-GitHub%20Pages-0F766E)](https://haerulyudaaditiya.github.io/Stunting-Detection-ML-Spatial-Analysis/)
 [![ICDEES 2026](https://img.shields.io/badge/ICDEES%202026-Best%20Paper%20Award%20(In%20Press)-09090B)](CITATION.cff)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24929850.svg)](https://doi.org/10.5281/zenodo.24929850)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![React + Vite](https://img.shields.io/badge/Dashboard-React%20%2B%20Vite%20%2B%20TS-0F766E)](web/package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
