@@ -272,6 +272,11 @@ async function run() {
       ['HAZ', 'regression', 'model-select-reg'],
     ]) {
       await navigate(section);
+      await page.waitForFunction(
+        (secId) => document.getElementById(secId)?.dataset.state === 'ready',
+        `section-${section}`,
+        { timeout: 60000 }
+      );
       const fixture = fixtures.find((f) => f.task === task);
       const features = fixture.features.at(-10);
       const prefix = task === 'classification' ? 'class' : 'reg';

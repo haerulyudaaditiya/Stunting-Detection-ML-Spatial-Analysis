@@ -10,6 +10,7 @@ import type {
 interface RawStuntingPredictor {
   models: Record<string, unknown>;
   manifest: RevisionManifest | null;
+  manifestUrl?: string;
   loadManifest(): Promise<RevisionManifest>;
   loadModel(task: 'classification' | 'haz' | 'waz', modelName: string): Promise<unknown>;
   predict(
@@ -45,7 +46,11 @@ function resolveAsset(relPath: string): string {
 }
 
 async function getPredictorEngine(): Promise<RawStuntingPredictor> {
-  if (window.stuntingPredictor) return window.stuntingPredictor;
+  const manifestUrl = resolveAsset('revision_manifest.json');
+  if (window.stuntingPredictor) {
+    window.stuntingPredictor.manifestUrl = manifestUrl;
+    return window.stuntingPredictor;
+  }
   if (!enginePromise) {
     enginePromise = (async () => {
       await new Promise<void>((resolve, reject) => {
@@ -56,14 +61,16 @@ async function getPredictorEngine(): Promise<RawStuntingPredictor> {
         script.onerror = () => reject(new Error('Failed to load predictor.js'));
         document.head.appendChild(script);
       });
-      if (!window.StuntingPredictor) {
-        throw new Error('StuntingPredictor class missing after script load');
+      if (window.stuntingPredictor) {
+        window.stuntingPredictor.manifestUrl = manifestUrl;
+        return window.stuntingPredictor;
       }
-      const engine = new window.StuntingPredictor({
-        manifestUrl: resolveAsset('revision_manifest.json'),
-      });
-      window.stuntingPredictor = engine;
-      return engine;
+      if (window.StuntingPredictor) {
+        const engine = new window.StuntingPredictor({ manifestUrl });
+        window.stuntingPredictor = engine;
+        return engine;
+      }
+      throw new Error('StuntingPredictor engine missing after script load');
     })().catch((err) => {
       enginePromise = null;
       throw err;
