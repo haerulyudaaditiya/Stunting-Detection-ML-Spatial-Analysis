@@ -83,7 +83,13 @@ htmlcov/
 
 # Package managers
 package-lock.json
+!web/package-lock.json
 poetry.lock
+
+# Modern dashboard (web/)
+web/node_modules/
+web/dist/
+web/.vite/
 
 # Local development
 local/

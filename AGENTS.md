@@ -1,6 +1,6 @@
 # Repository guidance
 
-This repository supports ICDEES 2026 paper 1571345184: provincial clustering, stunting classification, and HAZ/WAZ regression. Read `README.md` for the notebook roles and directory layout.
+This repository supports the ICDEES 2026 paper *Interpretable Machine Learning for Child Stunting Assessment* (Best Paper Award): provincial clustering, stunting classification, and HAZ/WAZ regression. Read `README.md` for the notebook roles and directory layout.
 
 ## Working with research files
 
@@ -29,4 +29,4 @@ This repository supports ICDEES 2026 paper 1571345184: provincial clustering, st
 
 ## Checks
 
-Run relevant checks for the files changed. Python tests use `python -m unittest discover -s tests -v`; browser prediction tests use `node --test tests/test_predictor.js`. For documentation changes, inspect the diff and run `git diff --check`. Do not rerun full experiments merely to check documentation or styling.
+Run relevant checks for the files changed. Python tests use `python -m unittest discover -s tests -v`; browser prediction tests use `node --test tests/test_predictor.js`; modern dashboard checks in `web/` use `npm run typecheck && npm run build` and `python analysis/revision/verify_dashboard.py --dir web/dist`. For documentation changes, inspect the diff and run `git diff --check`. Do not rerun full experiments merely to check documentation or styling.

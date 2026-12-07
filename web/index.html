@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F3F4F6" id="theme-color-meta" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('stunting-theme');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
+        var csMeta = document.querySelector('meta[name="color-scheme"]');
+        var tcMeta = document.getElementById('theme-color-meta');
+        if (csMeta) csMeta.setAttribute('content', theme);
+        if (tcMeta) tcMeta.setAttribute('content', theme === 'dark' ? '#08090A' : '#F3F4F6');
+        document.documentElement.dataset.theme = theme;
+        var savedLang = localStorage.getItem('stunting-lang');
+        if (savedLang === 'id' || savedLang === 'en') {
+          document.documentElement.lang = savedLang;
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="data:," />
+    <title>Child Stunting Assessment &amp; Spatial Research Instrument</title>
+    <meta
+      name="description"
+      content="Interactive research instrument for ICDEES 2026 Best Paper Award study: 34-province stunting clustering, four-class anthropometric classification, and continuous WHO HAZ/WAZ estimation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

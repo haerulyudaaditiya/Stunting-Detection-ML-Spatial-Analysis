@@ -5,11 +5,10 @@ import argparse
 import csv
 import http.server
 import json
+import subprocess
 import threading
 import urllib.request
 from pathlib import Path
-
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / 'scratch/dashboard_validation'
@@ -20,7 +19,13 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def run(live_url=None):
+def run(live_url=None, directory='docs'):
+    serve_dir = ROOT / directory
+    index_html = serve_dir / 'index.html'
+    if not live_url and index_html.exists() and 'id="root"' in index_html.read_text(encoding='utf-8'):
+        subprocess.run(['node', str(ROOT / 'web/scripts/verify-browser.mjs')], cwd=str(ROOT), check=True)
+        return
+    from playwright.sync_api import sync_playwright
     OUTPUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT / 'docs/revision_manifest.json').read_text())
     fixtures = json.loads((ROOT / 'docs' / manifest['model_directory'] / 'parity_samples.json').read_text())
@@ -28,7 +33,7 @@ def run(live_url=None):
               'model_requests': [], 'tile_requests': [], 'accessibility': []}
     with (ROOT / 'results/clustering_revised/province_profiles.csv').open() as stream:
         regional = {row['Province']: row for row in csv.DictReader(stream)}
-    handler = functools.partial(QuietHandler, directory=str(ROOT / 'docs'))
+    handler = functools.partial(QuietHandler, directory=str(serve_dir))
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
@@ -264,7 +269,8 @@ def run(live_url=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url', help='Check a deployed dashboard instead of the local server')
+    parser.add_argument('--dir', default='docs', help='Local static directory to serve (default: docs)')
     args = parser.parse_args()
     if args.url:
         OUTPUT = OUTPUT / 'live'
-    run(args.url)
+    run(args.url, directory=args.dir)

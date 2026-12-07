@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this software or research artifacts, please cite the ICDEES 2026 paper below."
+title: "Interpretable Machine Learning for Child Stunting Assessment"
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/haerulyudaaditiya/Stunting-Detection-ML-Spatial-Analysis"
+url: "https://haerulyudaaditiya.github.io/Stunting-Detection-ML-Spatial-Analysis/"
+keywords:
+  - child stunting
+  - interpretable machine learning
+  - anthropometric assessment
+  - spatial clustering
+  - SHAP
+  - Indonesia
+authors:
+  - given-names: Haerul Yuda
+    family-names: Aditiya
+    email: if23.haeruladitiya@mhs.ubpkarawang.ac.id
+    affiliation: "Universitas Buana Perjuangan Karawang"
+  - given-names: Oman
+    family-names: Komarudin
+    email: oman@unsika.ac.id
+    affiliation: "Universitas Singaperbangsa Karawang"
+  - given-names: Tatang
+    family-names: Rohana
+    email: tatang.rohana@ubpkarawang.ac.id
+    affiliation: "Universitas Buana Perjuangan Karawang"
+  - given-names: Sinta Maria
+    family-names: Dewi
+    email: sintamaria@ubpkarawang.ac.id
+    affiliation: "Universitas Buana Perjuangan Karawang"
+  - given-names: Syntia Widyayuningtias Putri
+    family-names: Listio
+    email: syntia@stiki.ac.id
+    affiliation: "Universitas Bhinneka Nusantara"
+  - given-names: Ahmad
+    family-names: Khusaeri
+    email: ahmad.khusaeri@cs.unsika.ac.id
+    affiliation: "Universitas Singaperbangsa Karawang"
+  - given-names: Candra
+    family-names: Zonyfar
+    email: candra@ubpkarawang.ac.id
+    affiliation: "Sun Moon University; Universitas Buana Perjuangan Karawang"
+preferred-citation:
+  type: conference-paper
+  title: "Interpretable Machine Learning for Child Stunting Assessment"
+  authors:
+    - given-names: Haerul Yuda
+      family-names: Aditiya
+    - given-names: Oman
+      family-names: Komarudin
+    - given-names: Tatang
+      family-names: Rohana
+    - given-names: Sinta Maria
+      family-names: Dewi
+    - given-names: Syntia Widyayuningtias Putri
+      family-names: Listio
+    - given-names: Ahmad
+      family-names: Khusaeri
+    - given-names: Candra
+      family-names: Zonyfar
+  collection-title: "Proceedings of the 2026 International Conference on Data Engineering and Enterprise System (ICDEES), Best Paper Award (In Press)"
+  year: 2026
+  # Add doi once published in IEEE Xplore
