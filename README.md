@@ -32,11 +32,11 @@ Research code, verified model artifacts, and an interactive browser-based resear
 
 ## Dashboard Preview
 
-![Regional clustering map of 34 Indonesian provinces](docs/screenshot-regional-map.png)
+<img src="docs/screenshot-regional-map.png" width="700" alt="Regional clustering map of 34 Indonesian provinces">
 
-![Live anthropometric classification with child inputs and prediction output](docs/screenshot-classification.png)
+<img src="docs/screenshot-classification.png" width="700" alt="Live anthropometric classification with child inputs and prediction output">
 
-![HAZ and WAZ estimation with WHO reference rulers](docs/screenshot-haz-waz.png)
+<img src="docs/screenshot-haz-waz.png" width="700" alt="HAZ and WAZ estimation with WHO reference rulers">
 
 ---
 
